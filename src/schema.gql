@@ -1,0 +1,36 @@
+# ------------------------------------------------------
+# THIS FILE WAS AUTOMATICALLY GENERATED (DO NOT MODIFY)
+# ------------------------------------------------------
+
+type Task {
+  """Task id"""
+  id: ID!
+  title: String!
+  description: String!
+  status: TaskStatus!
+}
+
+"""Task Status"""
+enum TaskStatus {
+  DONE
+  PENDING
+}
+
+type Query {
+  todos: [Task!]!
+}
+
+type Mutation {
+  createTodo(createTodoInput: CreateTodoInput!): Task!
+}
+
+input CreateTodoInput {
+  """Todo Title"""
+  title: String!
+
+  """Todo Description"""
+  description: String!
+
+  """Todo Status(Done/Pending)"""
+  status: TaskStatus!
+}
